@@ -12,9 +12,13 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
 
-      - name: Install composer
+      - name: Setup PHP
         uses: shivammathur/setup-php@v2
-        run: composer install
+        with:
+          coverage: none
+
+      - name: Install composer dependencies
+        run: composer install --no-interaction --no-progress
 
       - name: PHPStan
         run: composer phpstan
